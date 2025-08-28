@@ -1,0 +1,122 @@
+
+:root{
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --text: #0d0d0e;
+    --muted: #5b6474;
+    --border: #e6e8ef;
+  
+    --accent: #5bfaa2;          
+    --accent-contrast: #ffffff;
+  
+    --radius-lg: 16px;
+    --radius: 12px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+    --shadow-md: 0 10px 30px rgba(41, 73, 136, 0.08);
+    --ring: 0 0 0 3px rgba(91,124,250,.25);
+  
+    --pos: #16a34a;
+    --neg: #dc2626;
+    --neu: #6b7280;
+  }
+  
+  #root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #113172;
+      --surface: #0f172a;
+      --text: #e6e8ef;
+      --muted: #a4adba;
+      --border: #1f2937;
+      --accent: #7b91ff;
+      --accent-contrast: #0b1220;
+      --shadow-md: 0 14px 36px rgba(0,0,0,.45);
+      --ring: 0 0 0 3px rgba(123,145,255,.35);
+    }
+  }
+  
+  /* Base  */
+  *{ box-sizing: border-box }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  }
+  .container{ max-width: 980px; margin: 28px auto; padding: 0 16px; }
+  
+  /* ===== Layout card (bo trong 1 thẻ) ===== */
+  .page{ display: grid; gap: 14px; }
+  .page-header{
+    display:flex; align-items:center; justify-content:flex-start; gap:12px;
+  }
+  .page-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+  }
+  
+  /*  Typography  */
+  h1{ font-size: clamp(22px, 3vw, 30px); margin: 0 0 4px; letter-spacing:-.015em }
+  h2{ font-size: clamp(18px, 2.4vw, 24px); margin: 12px 0 8px }
+  .label{ display:block; font-weight:600; margin-bottom:6px; color:var(--muted) }
+  .small{ font-size:12px; color:var(--muted) }
+  .mt8{ margin-top:8px } .mt12{ margin-top:12px } .mt16{ margin-top:16px }
+  
+  /* Controls  */
+  .row{ display:flex; gap:10px; flex-wrap:wrap }
+  .field{
+    min-width: 260px;
+    padding: 10px 12px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); color: var(--text);
+    outline: none; transition: box-shadow .15s ease, border-color .15s ease;
+  }
+  .field:focus{ border-color:var(--accent); box-shadow: var(--ring) }
+  .btn{
+    padding: 10px 14px; border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--accent); color: var(--accent-contrast);
+    cursor: pointer; transition: transform .15s ease, box-shadow .2s ease, opacity .2s;
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow-md) }
+  .btn:active{ transform: translateY(0) }
+  .btn.back{
+    background: transparent; color: var(--accent);
+    border-color: var(--accent);
+  }
+  .btn.back:hover{
+    background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+    box-shadow: var(--shadow-sm);
+  }
+  
+  /*  Utility for other pages  */
+  .grid{ display:grid; gap:14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }
+  .badge{ display:inline-block; font-size:12px; padding:4px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted) }
+  .positive{ color: var(--pos) } .negative{ color: var(--neg) } .zero{ color: var(--neu) }
+  .completed{ text-decoration: line-through; color: var(--muted) }
+  
+  /* Modal (Products) */
+  .modal-backdrop{
+    position: fixed; inset: 0; display:flex; align-items:center; justify-content:center;
+    padding: 16px; background: rgba(5,10,25,.55); backdrop-filter: blur(2px);
+  }
+  .modal{
+    max-width: 740px; width: 100%; padding: 18px;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .back-wrapper{
+    display: flex;
+    justify-content: center; 
+    margin-top: 16px;        
+  }
+  

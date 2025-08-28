@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Weather App</h1>
+    <div class="back-wrapper">
+        <button class="btn back" onclick="location.href='index.html'">← Về trang chính</button>
+    </div>
+    <div class="page-card">
+      <div id="root"></div>
+    </div>
+  </main>
+
+  <script type="text/babel">
+    const { useState } = React;
+  
+    const initData = {
+      hanoi:  { city:"Hà Nội",  temp:28, weather:"Nắng",   humidity:65, icon:"☀️" },
+      hcm:    { city:"TP.HCM",  temp:32, weather:"Có mây", humidity:78, icon:"⛅" },
+      danang: { city:"Đà Nẵng", temp:30, weather:"Mưa",    humidity:82, icon:"🌧️" }
+    };
+  
+    function WeatherApp() {
+      const [key, setKey] = useState("hanoi");
+      const [data, setData] = useState(initData);
+  
+      const cur = data[key];
+      const rnd = (v, d=5, min=-10, max=45) => Math.max(min, Math.min(max, v + Math.floor(Math.random()*(2*d+1)) - d));
+  
+      const refresh = () => {
+        setData(prev => {
+          const copy = {...prev};
+          Object.keys(copy).forEach(k => {
+            copy[k] = {...copy[k], temp: rnd(copy[k].temp, 5), humidity: Math.max(10, Math.min(100, rnd(copy[k].humidity,5,0,100)))};
+          });
+          return copy;
+        });
+      };
+  
+      return (
+        <div>
+          <label>Chọn thành phố: </label>
+          <select value={key} onChange={e=>setKey(e.target.value)}>
+            <option value="hanoi">Hà Nội</option>
+            <option value="hcm">TP.HCM</option>
+            <option value="danang">Đà Nẵng</option>
+          </select>
+          <button onClick={refresh}>Làm mới</button>
+  
+          <h2>{cur.city} {cur.icon}</h2>
+          <p><b>Nhiệt độ:</b> {cur.temp}°C</p>
+          <p><b>Tình trạng:</b> {cur.weather}</p>
+          <p><b>Độ ẩm:</b> {cur.humidity}%</p>
+        </div>
+      );
+    }
+  
+    const container = document.getElementById('root');
+    const root = ReactDOM.createRoot(container);
+    root.render(<WeatherApp />);
+
+  </script>
+  
+  </script>
+</body>
+</html>

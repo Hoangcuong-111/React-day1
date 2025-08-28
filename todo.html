@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Todo  App</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Todo  App</h1>
+    <div class="back-wrapper">
+      <button class="btn back" onclick="location.href='index.html'">← Về trang chính</button>
+  </div>
+  <div class="page-card">
+    <div id="root"></div>
+  </div>
+  </main>
+
+  <script type="text/babel">
+    const { useState } = React;
+    let uniqId = 0;
+  
+    function TodoApp() {
+      const [inputValue, setInputValue] = useState("");
+      const [todos, setTodos] = useState([]);
+  
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const text = inputValue.trim();
+        if (!text) return;
+        setTodos(prev => [{ id: ++uniqId, text, completed: false }, ...prev]);
+        setInputValue("");
+      };
+  
+      const toggle = id => setTodos(prev => prev.map(t => t.id===id ? {...t, completed:!t.completed} : t));
+      const remove = id => setTodos(prev => prev.filter(t => t.id !== id));
+  
+      const total = todos.length;
+      const done  = todos.filter(t => t.completed).length;
+  
+      return (
+        <div>
+          <form onSubmit={handleSubmit}>
+            <input value={inputValue} onChange={e=>setInputValue(e.target.value)} placeholder="Nhập task mới..." />
+            <button type="submit">Thêm</button>
+          </form>
+  
+          <p>Tổng: <b>{total}</b> — Hoàn thành: <b>{done}</b> — Còn lại: <b>{total-done}</b></p>
+  
+          {total === 0 ? (
+            <p>Chưa có task nào. Hãy thêm task đầu tiên!</p>
+          ) : (
+            <ul>
+              {todos.map(t => (
+                <li key={t.id}>
+                  <label>
+                    <input type="checkbox" checked={t.completed} onChange={()=>toggle(t.id)} />
+                    <span style={{ textDecoration: t.completed ? 'line-through' : 'none' }}>{t.text}</span>
+                  </label>
+                  <button onClick={()=>remove(t.id)}>Xóa</button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      );
+    }
+  
+    const container = document.getElementById('root');
+    const root = ReactDOM.createRoot(container);
+    root.render(<TodoApp />);
+  </script>
+  
+</body>
+</html>

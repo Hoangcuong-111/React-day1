@@ -42,6 +42,30 @@
     }
   }
   
+  /* MENU INDEX */
+.nav{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .nav a{
+    display:block;
+    padding:14px 16px;
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration:none;
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .nav a:hover{
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    border-color: color-mix(in oklab, var(--border) 60%, var(--accent) 40%);
+  }
+  
   /* Base  */
   *{ box-sizing: border-box }
   body{

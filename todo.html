@@ -10,13 +10,13 @@
 </head>
 <body>
   <main class="container">
-    <h1>Todo  App</h1>
-    <div class="back-wrapper">
-      <button class="btn back" onclick="location.href='index.html'">← Về trang chính</button>
-  </div>
-  <div class="page-card">
-    <div id="root"></div>
-  </div>
+     <h1>Todo  App</h1>
+     <div class="back-wrapper">
+        <button class="btn back" onclick="location.href='index.html'">← Về trang chính</button>
+     </div>
+     <div class="page-card">
+         <div id="root"></div>
+     </div>
   </main>
 
   <script type="text/babel">
@@ -69,8 +69,7 @@
       );
     }
   
-    const container = document.getElementById('root');
-    const root = ReactDOM.createRoot(container);
+    const root = ReactDOM.createRoot(document.getElementById("root"));
     root.render(<TodoApp />);
   </script>
   

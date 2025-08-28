@@ -9,16 +9,16 @@
     --accent: #fa735b;    /*màu chính*/      
     --accent-contrast: #ffffff;  /*màu chữ khi nằm trên accent*/
   
-    --radius-lg: 16px;       /*màu nền cho bề mặt/khối*/
-    --radius: 12px;      /*màu nền cho bề mặt/khối*/
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
-    --shadow-md: 0 10px 30px rgba(41, 73, 136, 0.08);
-    --ring: 0 0 0 3px rgba(91,124,250,.25);
+    --radius-lg: 16px;       /*bo góc lớn*/
+    --radius: 12px;      /*bo góc mặc định*/
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.06);      /*bóng đổ nhỏ*/
+    --shadow-md: 0 10px 30px rgba(41, 73, 136, 0.08);     /*bóng đổ trung bình*/
+    --ring: 0 0 0 3px rgba(91,124,250,.25);     /*hiệu ứng viền sáng khi focus*/
   
-    --pos: #0cb349;
-    --neg: #dc2626;
-    --neu: #6b7280;
-  }
+    --pos: #0cb349;       /*trạng thái dương*/
+    --neg: #dc2626;      /*trạng thái âm*/
+    --neu: #6b7280;      /*bằng không*/
+  }  
   
   #root {
     display: flex;

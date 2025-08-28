@@ -31,8 +31,8 @@
         <div>
           <div className={cls} style={{ fontSize: 48, fontWeight: 700 }}>{count}</div>
           <p>Trạng thái: <b>{status}</b></p>
-          <button onClick={() => setCount(c => c + 1)}>+1</button>
-          <button onClick={() => setCount(c => c - 1)}>-1</button>
+          <button onClick={() => setCount(c => c + 1)}>Tăng</button>
+          <button onClick={() => setCount(c => c - 1)}>Giảm</button>
           <button onClick={() => setCount(0)}>Reset</button>
         </div>
       );
